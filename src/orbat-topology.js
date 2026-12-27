@@ -87,61 +87,6 @@
         ]
       }
     },
-    airAssaultBtg: {
-      label: "空突营级战斗群",
-      data: {
-        root: {
-          id: "root",
-          title: "第1空中突击营战斗群",
-          desc: "任务支队指挥部",
-          color: "#5B8FF9",
-          branch: "infantry",
-          mobility: "airmobile",
-          echelon: "II",
-          taskForce: true
-        },
-        hqAttachment: {
-          id: "hq",
-          title: "战斗群参谋部",
-          desc: "联合指挥组",
-          color: "#5B8FF9",
-          branch: "hq",
-          echelon: "I",
-          side: "left"
-        },
-        columns: [
-          {
-            id: "col_maneuver",
-            title: "突击步兵连",
-            type: "commander",
-            units: [
-              { id: "aa_1", title: "第1空中突击连", desc: "轻型突击步兵", color: "#5B8FF9", branch: "infantry", mobility: "airmobile", echelon: "I" },
-              { id: "aa_2", title: "第2空中突击连", desc: "轻型突击步兵", color: "#5B8FF9", branch: "infantry", mobility: "airmobile", echelon: "I" },
-              { id: "aa_3", title: "反坦克导弹排", desc: "便携式反坦克导弹", color: "#5B8FF9", branch: "antitank-missile", echelon: "···" }
-            ]
-          },
-          {
-            id: "col_aviation",
-            title: "航空支援",
-            type: "commander",
-            units: [
-              { id: "aa_4", title: "通用直升机分队", desc: "机降输送", color: "#5B8FF9", branch: "utility-helo", echelon: "I" },
-              { id: "aa_5", title: "武装直升机分队", desc: "近距火力支援", color: "#5B8FF9", branch: "attack-helo", echelon: "···" }
-            ]
-          },
-          {
-            id: "col_support",
-            title: "直属保障",
-            type: "direct",
-            units: [
-              { id: "aa_6", title: "迫击炮连", desc: "81mm / 120mm 迫击炮", color: "#5B8FF9", branch: "mortar", mobility: "towed", echelon: "I" },
-              { id: "aa_7", title: "战术空管组", desc: "对空引导", color: "#5B8FF9", branch: "tacp", echelon: "·" },
-              { id: "aa_8", title: "后勤补给排", desc: "弹药与油料补给", color: "#5B8FF9", branch: "supply", echelon: "···" }
-            ]
-          }
-        ]
-      }
-    },
     empty: {
       label: "空白编制",
       data: {

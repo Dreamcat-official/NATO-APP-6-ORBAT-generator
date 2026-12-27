@@ -12,7 +12,6 @@
 
   const state = {
     theme: "light",
-    preset: "combinedBrigade",
     colGap: 54,
     rowGap: 32,
     panX: 30,
@@ -356,15 +355,19 @@
   function loadPreset(presetKey, shouldFit) {
     const preset = OrbatTopology.PRESETS[presetKey];
     if (!preset) return false;
-    state.preset = presetKey;
     state.orbatData = OrbatTopology.normalizeOrbatData(JSON.parse(JSON.stringify(preset.data)));
     state.selectedRef = { type: "root", colIdx: null, unitIdx: null };
-    if ($("preset-select").value !== presetKey && presetKey !== "empty") {
-      $("preset-select").value = presetKey;
-    }
     renderAll();
     if (shouldFit !== false) fitToScreen();
     return true;
+  }
+
+  function resetToDefault() {
+    state.orbatData = OrbatTopology.createDefaultOrbat();
+    state.selectedRef = { type: "root", colIdx: null, unitIdx: null };
+    renderAll();
+    fitToScreen();
+    showToast("已重置为默认示例");
   }
 
   function clearOrbat() {
@@ -604,6 +607,7 @@
   }
 
   function openJsonModal() {
+    closeHelpModal();
     $("json-editor").value = JSON.stringify(state.orbatData, null, 2);
     $("json-error").hidden = true;
     $("json-modal").hidden = false;
@@ -613,6 +617,15 @@
   function closeJsonModal() {
     $("json-modal").hidden = true;
     $("json-error").hidden = true;
+  }
+
+  function openHelpModal() {
+    closeJsonModal();
+    $("help-modal").hidden = false;
+  }
+
+  function closeHelpModal() {
+    $("help-modal").hidden = true;
   }
 
   function applyJsonFromModal() {
@@ -636,14 +649,7 @@
 
   function bindEvents() {
     // 顶栏
-    $("preset-select").addEventListener("change", (e) => {
-      loadPreset(e.target.value, true);
-    });
-
-    $("btn-reset").addEventListener("click", () => {
-      loadPreset(state.preset || "combinedBrigade", true);
-      showToast("已重置为当前模板");
-    });
+    $("btn-reset").addEventListener("click", resetToDefault);
 
     // 二次点击确认清空，避免阻塞弹窗
     $("btn-clear").addEventListener("click", (e) => {
@@ -660,6 +666,7 @@
 
     $("btn-json").addEventListener("click", openJsonModal);
     $("btn-theme").addEventListener("click", () => setTheme(state.theme === "dark" ? "light" : "dark"));
+    $("btn-help").addEventListener("click", openHelpModal);
     $("btn-export-svg").addEventListener("click", exportSVG);
     $("btn-export-png").addEventListener("click", () => exportPNG(false));
     $("btn-export-png-alpha").addEventListener("click", () => exportPNG(true));
@@ -870,10 +877,17 @@
       if (e.target === $("json-modal")) closeJsonModal();
     });
 
+    // 帮助教程对话框
+    $("btn-help-close").addEventListener("click", closeHelpModal);
+    $("help-modal").addEventListener("click", (e) => {
+      if (e.target === $("help-modal")) closeHelpModal();
+    });
+
     // 窗口快捷键与自适应
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !$("json-modal").hidden) {
-        closeJsonModal();
+      if (e.key === "Escape") {
+        if (!$("json-modal").hidden) closeJsonModal();
+        if (!$("help-modal").hidden) closeHelpModal();
       }
     });
 
@@ -894,6 +908,7 @@
       if (shouldFit !== false) fitToScreen();
     },
     loadPreset,
+    reset: resetToDefault,
     clear: clearOrbat,
     selectNode,
     updateSelectedUnit: (prop, value) => updateSelectedUnit(prop, value, false),
@@ -925,7 +940,9 @@
     exportJSONString: () => JSON.stringify(state.orbatData, null, 2),
     fitToScreen,
     openJsonModal,
-    closeJsonModal
+    closeJsonModal,
+    openHelpModal,
+    closeHelpModal
   };
 
   function init() {

@@ -14,12 +14,12 @@
 
 2. **编制牌拓扑图生成器**：[`src/orbat-topology.js`](src/orbat-topology.js)
    - UMD 模块，仅依赖 `NatoSymbol`，无 DOM 依赖，导出 `OrbatTopology`。
-   - 内置「合成机甲旅」「空突营级战斗群」「空白编制」模板与数据规范化函数 `normalizeOrbatData()`。
+   - 内置默认示例「合成机甲旅」与「空白编制」数据结构，以及数据规范化函数 `normalizeOrbatData()`。
    - 布局引擎按每个单位的真实包围盒（梯队、任务支队框、旗杆、牵引轮轴、叠牌及中英文标题宽度）动态计算列宽与行高，支持主官领队型、直属平级型与左右总部侧挂，避免卡片重叠和负坐标裁切。
 
 3. **可视化编辑页面**：[`index.html`](index.html)、[`css/app.css`](css/app.css)、[`src/app.js`](src/app.js)
    - 桌面端三栏布局（编制大纲 / 缩放画布 / 节点属性），窄屏（`<= 900px`）自动切换为上下分屏。
-   - 支持浅色 / 深色模式、JSON 弹窗导入导出、全图 SVG / 2x PNG / 透明 PNG 导出、单兵牌 SVG 导出。
+   - 支持浅色 / 深色模式、内置 `帮助` 使用教程弹窗（涵盖界面操作、从零建图步骤、常用兵种组合速查、导出说明与快捷键）、JSON 弹窗导入导出、全图 SVG / 2x PNG / 透明 PNG 导出、单兵牌 SVG 导出。
    - 使用语义化 DOM、`data-testid`、`aria-label`、事件委托与键盘支持，并通过 `window.OrbatApp` 提供编程接口，方便人工操作与 computer-use AI agent 调用。
 
 ## 快速开始
@@ -70,9 +70,9 @@ console.log(chart.width, chart.height, chart.svg.length);
 
 页面加载后可通过 `window.OrbatApp` 进行批量操作或自动化测试：
 
-- 状态与数据：`getState()`、`setData(data)`、`loadPreset(key)`、`clear()`、`exportJSONString()`
+- 状态与数据：`getState()`、`setData(data)`、`loadPreset(key)`、`reset()`、`clear()`、`exportJSONString()`
 - 节点与列操作：`selectNode(type, colIdx, unitIdx)`、`updateSelectedUnit(prop, value)`、`addColumn(title, type)`、`removeColumn(colIdx)`、`addUnit(colIdx, unitData)`、`removeUnit(colIdx, unitIdx)`、`moveUnit(colIdx, unitIdx, dir)`、`setColumnType(colIdx, type)`、`setColumnTitle(colIdx, title)`、`addHqAttachment(hqData)`、`removeHqAttachment()`
-- 视图与导出：`setLayoutOptions({ colGap, rowGap })`、`setTheme("light" | "dark")`、`fitToScreen()`、`exportOrbatSVGString(includeBg)`、`exportSelectedUnitSVGString(includeText)`、`openJsonModal()`、`closeJsonModal()`
+- 视图与导出：`setLayoutOptions({ colGap, rowGap })`、`setTheme("light" | "dark")`、`fitToScreen()`、`exportOrbatSVGString(includeBg)`、`exportSelectedUnitSVGString(includeText)`、`openJsonModal()`、`closeJsonModal()`、`openHelpModal()`、`closeHelpModal()`
 
 ## 验证测试
 
@@ -83,6 +83,13 @@ node tests/verify.mjs
 ```
 
 ## 更新记录
+
+### 2026-12-27：精简默认示例与内置使用教程
+
+- 移除多余的「空突营级战斗群」测试示范模板与顶栏左上角模板下拉框，仅保留「合成机甲旅」默认示例与空白编制，`重置` 按钮统一恢复默认示例。
+- 在顶栏新增 `帮助` 按钮与页面内教程弹窗，提供界面分区说明、从零制作编制图的分步指引、常用兵种/机动组合对照表、梯队说明、导出与快捷键指南。
+- 精简右侧属性栏「状态」下拉文案为 `现役 (实线)` / `预计 (虚线)`，避免窄栏文字截断。
+- `window.OrbatApp` 新增 `reset()`、`openHelpModal()`、`closeHelpModal()` 接口。
 
 ### 2026-12-27：架构拆分、北约标准修正与可用性优化
 

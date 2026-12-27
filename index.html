@@ -11,16 +11,13 @@
   <header class="app-header">
     <div class="header-left">
       <h1 class="header-title">NATO ORBAT 编辑器</h1>
-      <select id="preset-select" data-testid="preset-select" aria-label="选择编制模板" title="切换预设编制模板">
-        <option value="combinedBrigade">合成机甲旅</option>
-        <option value="airAssaultBtg">空突营级战斗群</option>
-      </select>
     </div>
     <div class="header-actions">
-      <button type="button" id="btn-reset" data-testid="btn-reset" aria-label="重置为当前模板">重置</button>
+      <button type="button" id="btn-reset" data-testid="btn-reset" aria-label="重置为默认示例">重置</button>
       <button type="button" class="danger" id="btn-clear" data-testid="btn-clear" aria-label="清空编制">清空</button>
       <button type="button" id="btn-json" data-testid="btn-json" aria-label="导入或导出 JSON">JSON</button>
       <button type="button" id="btn-theme" data-testid="btn-theme" aria-label="切换深色或浅色模式">深色</button>
+      <button type="button" id="btn-help" data-testid="btn-help" aria-label="打开使用教程" title="使用教程">帮助</button>
       <button type="button" class="primary" id="btn-export-svg" data-testid="btn-export-svg" aria-label="导出 SVG 矢量图">导出 SVG</button>
       <button type="button" id="btn-export-png" data-testid="btn-export-png" aria-label="导出 PNG 图片">导出 PNG</button>
       <button type="button" id="btn-export-png-alpha" data-testid="btn-export-png-alpha" aria-label="导出透明背景 PNG">透明 PNG</button>
@@ -201,6 +198,102 @@
           <button type="button" class="sm" id="btn-json-copy" data-testid="btn-json-copy">复制</button>
         </div>
         <button type="button" class="sm primary" id="btn-json-apply" data-testid="btn-json-apply">应用 JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 使用教程对话框 -->
+  <div class="modal-backdrop" id="help-modal" data-testid="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" hidden>
+    <div class="modal-card help-modal-card">
+      <div class="modal-header">
+        <h2 id="help-modal-title">使用教程</h2>
+        <button type="button" class="sm" id="btn-help-close" data-testid="btn-help-close" aria-label="关闭使用教程">关闭</button>
+      </div>
+      <div class="modal-body help-content">
+        <section>
+          <h3>1. 界面分区与画布操作</h3>
+          <ul>
+            <li><strong>左侧「编制大纲」</strong>：管理顶层指挥部、总部侧挂、下辖编制列与列内单位，顶部滑块调节全图的列间距与行间距。</li>
+            <li><strong>中间「画布」</strong>：实时显示矢量编制图。按住空白处拖动可平移，滚动鼠标滚轮可缩放；右上角按钮提供 <code>+</code>、<code>-</code>、<code>适应</code>（自动居中完整显示）和 <code>100%</code>。</li>
+            <li><strong>右侧「节点属性」</strong>：点击大纲条目或画布中的任意兵牌后，在此修改名称、阵营、兵种、底色、梯队、机动方式、附加标识、叠牌等属性。</li>
+            <li><strong>移动端</strong>：窗口宽度小于 900px 时自动切换为上下分屏，通过顶部的「大纲 / 属性」标签切换编辑面板。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>2. 从零制作一份编制图（手把手步骤）</h3>
+          <ol>
+            <li><strong>清空默认示例</strong>：打开页面默认显示「通用第一合成机甲旅」。点击顶栏 <code>清空</code>，按钮变为 <code>确认清空</code> 后再次点击，画布将只保留一个空白的顶层指挥部节点。若想恢复示例，可随时点击 <code>重置</code>。</li>
+            <li><strong>编辑顶层指挥部</strong>：点击画布或大纲中的顶层节点，在右侧修改「单位名称」（如“第1机械化步兵旅”）、「装备 / 说明」（如“旅指挥部”），选择「阵营」「状态」「兵种分类 / 具体兵种」「梯队」和「底色」。</li>
+            <li><strong>添加总部侧挂（可选）</strong>：在左侧大纲点击 <code>添加总部侧挂</code>，选中后可在右侧将其放在主干的 <code>右侧</code> 或 <code>左侧</code>，用于挂载旅部/营部参谋组。</li>
+            <li><strong>新增下辖编制列</strong>：点击左侧大纲右上角 <code>新增列</code>，每一列支持两种排版方式：
+              <ul>
+                <li><code>主官领队</code>：列内第 1 个单位作为领队居中接在上方横梁下，其余下属单位从其左下角拉出竖线并向右缩进排列（适合“营部 + 下属连队”或同类营序列）。</li>
+                <li><code>直属平级</code>：所有单位统一从上方横梁垂直拉出母线并向右缩进排列（适合“旅直属连队”）。</li>
+              </ul>
+              在大纲列标题右侧点击 <code>主官</code>/<code>直属</code> 按钮，或在右侧属性栏的「列排版方式」中随时切换，并可修改「所属列名称」。
+            </li>
+            <li><strong>增删与调整顺序</strong>：在大纲中点击某列的 <code>+单位</code> 添加下属单位；选中单位后，在右侧属性栏底部使用 <code>上移</code>、<code>下移</code> 或 <code>删除</code> 调整顺序或移除。</li>
+            <li><strong>微调间距</strong>：拖动左侧「列间距」和「行间距」滑块，再点击画布右上角的 <code>适应</code> 查看整体效果。引擎会自动按标题长度、叠牌层数、旗杆与牵引轮轴留白，避免节点重叠。</li>
+          </ol>
+        </section>
+
+        <section>
+          <h3>3. 北约 APP-6D 兵牌属性说明与常用组合</h3>
+          <ul>
+            <li><strong>阵营与状态</strong>：阵营支持友军（矩形）、敌军（菱形）、中立（正方形）、未知（四叶形）；状态支持现役（实线）和预计（虚线）。</li>
+            <li><strong>常用「兵种 + 机动方式」组合</strong>：
+              <table class="help-table">
+                <thead>
+                  <tr><th>单位类型</th><th>具体兵种</th><th>机动方式 / 附加标识</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>机械化步兵</td><td>步兵 (Infantry)</td><td>机动：履带式 / 机械化</td></tr>
+                  <tr><td>轮式装甲步兵</td><td>步兵 (Infantry)</td><td>机动：轮式装甲</td></tr>
+                  <tr><td>自行加榴炮</td><td>身管火炮 (Artillery)</td><td>机动：履带式 / 机械化</td></tr>
+                  <tr><td>牵引榴弹炮</td><td>身管火炮 (Artillery)</td><td>机动：牵引式（外框下方轮轴）</td></tr>
+                  <tr><td>空中突击步兵</td><td>步兵 (Infantry)</td><td>机动：空中突击（底部海鸥翼）</td></tr>
+                  <tr><td>伞降空降步兵</td><td>步兵 (Infantry)</td><td>机动：伞降空降</td></tr>
+                  <tr><td>情报联络连</td><td>军事情报 (MI)</td><td>附加标识：联络 (LO)</td></tr>
+                  <tr><td>战斗工兵</td><td>基础工兵 (Engineer)</td><td>附加标识：战斗 (CBT)</td></tr>
+                </tbody>
+              </table>
+            </li>
+            <li><strong>梯队标记对照</strong>：<code>Ø</code> 组/车组、<code>·</code> 班、<code>··</code> 分排/节、<code>···</code> 排、<code>I</code> 连、<code>II</code> 营、<code>III</code> 团、<code>X</code> 旅、<code>XX</code> 师、<code>XXX</code> 军、<code>XXXX</code> 集团军、<code>XXXXX</code> 集团军群、<code>XXXXXX</code> 战区。</li>
+            <li><strong>特殊标记</strong>：
+              <ul>
+                <li><code>任务支队 (Task Force)</code>：在梯队上方外围添加倒 U 型方框。</li>
+                <li><code>司令部旗杆 (HQ Staff)</code>：从兵牌外框左下角向下延伸竖直旗杆（选择“旗杆指挥所”时会自动勾选）。</li>
+                <li><code>叠牌数量</code>：选择 2–5 可生成多层叠加效果，用于表示多个同类单位合并展示。</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>4. 保存与导出</h3>
+          <ul>
+            <li><strong>JSON 备份与恢复</strong>：点击顶栏 <code>JSON</code>，可查看/编辑当前全部编制数据，支持 <code>复制</code>、<code>下载 .json</code>、<code>上传 .json</code>，修改后点击 <code>应用 JSON</code> 生效。</li>
+            <li><strong>导出整图</strong>：
+              <ul>
+                <li><code>导出 SVG</code>：无损矢量图，适合在 Illustrator、Inkscape、PPT 或网页中二次排版。</li>
+                <li><code>导出 PNG</code>：2 倍清晰度位图，自动带当前浅色/深色背景。</li>
+                <li><code>透明 PNG</code>：2 倍清晰度透明底位图，适合直接叠加到地图或演示文稿上。</li>
+              </ul>
+              导出时会自动裁切紧致边距并隐藏选中虚线框。
+            </li>
+            <li><strong>导出单个兵牌</strong>：选中任意单位后，点击右侧属性栏底部的 <code>导出当前兵牌 SVG</code>，即可单独导出该兵牌的纯矢量图标。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>5. 快捷操作与开发说明</h3>
+          <ul>
+            <li>按下键盘 <kbd>Esc</kbd> 可快速关闭 JSON 或帮助弹窗；聚焦大纲条目或画布兵牌后按 <kbd>Enter</kbd> 或 <kbd>Space</kbd> 可选中节点。</li>
+            <li>项目拆分为三个独立部分：<code>src/nato-symbol.js</code>（兵牌生成器）、<code>src/orbat-topology.js</code>（拓扑图布局生成器）、<code>index.html</code> + <code>css/app.css</code> + <code>src/app.js</code>（编辑页面）。前两个模块无 DOM 依赖，也可在 Node.js 中直接引入。</li>
+            <li>自动化脚本或 AI Agent 可通过页面挂载的 <code>window.OrbatApp</code> 接口批量读写数据、切换深色模式、打开弹窗或导出 SVG/JSON。</li>
+          </ul>
+        </section>
       </div>
     </div>
   </div>

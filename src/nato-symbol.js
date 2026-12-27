@@ -40,8 +40,8 @@
   ];
 
   const STATUS_OPTIONS = [
-    { id: "present", name: "现役 / 已部署 (实线)" },
-    { id: "anticipated", name: "预计 / 计划 (虚线)" }
+    { id: "present", name: "现役 (实线)" },
+    { id: "anticipated", name: "预计 (虚线)" }
   ];
 
   const ECHELON_OPTIONS = [

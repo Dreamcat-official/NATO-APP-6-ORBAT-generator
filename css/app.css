@@ -625,6 +625,80 @@ button.full-width {
   align-items: center;
 }
 
+/* 帮助教程弹窗 */
+.help-modal-card {
+  width: min(760px, 100%);
+  max-height: 88vh;
+}
+
+.help-content {
+  overflow-y: auto;
+  padding: 16px 20px;
+  gap: 16px;
+  line-height: 1.65;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.help-content section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.help-content h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.help-content ul,
+.help-content ol {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.help-content ul ul,
+.help-content ol ul {
+  margin-top: 4px;
+  padding-left: 18px;
+}
+
+.help-content code,
+.help-content kbd {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.help-table th,
+.help-table td {
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  text-align: left;
+}
+
+.help-table th {
+  background: var(--bg);
+  font-weight: 600;
+  color: var(--subtext);
+}
+
 /* 轻量提示条 */
 .toast {
   position: fixed;
