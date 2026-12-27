@@ -1,162 +1,109 @@
-# \# Tactical ORBAT Builder (战术编制图生成器)
-
-# 
-
-# A lightweight, zero-dependency, browser-based military Order of Battle (ORBAT) chart generator compliant with \*\*NATO APP-6\*\* and modern tactical symbology standards.
-
-# 
-
-# 一款轻量、零外部依赖、纯前端单文件的现代化北约 APP-6 标准战术军队编制图快捷生成器。
-
-# 
-
-# \---
-
-# 
-
-# \## 🌟 Key Features (核心特性)
-
-# 
-
-# \- \*\*Pure Vector Symbology (严格标定的纯矢量军标)\*\*:
-
-# &#x20; - 100% native SVG geometric rendering without image assets or bloated libraries.
-
-# &#x20; - Over 50+ branch symbols across Infantry, Armour, Artillery, Fires \& Missiles, Air Defence, Engineers, Aviation, Combat Support, Sustainment, and Special Operations (SOF).
-
-# &#x20; - Geometrically accurate modifiers: anti-tank open chevrons, suspended engineer bridges, gothic-arch pointed missiles, authentic airborne gull-wings, symmetrical amphibious waves, and towed axles.
-
-# \- \*\*Battle-Tested Layout Engine (专业编制树拓扑引擎)\*\*:
-
-# &#x20; - Supports classic Brigade/Division multi-column waterfall cascades (多列垂直瀑布流).
-
-# &#x20; - Native support for \*\*Straight Vertical Bus Lines\*\* (左侧直通垂直母线) with clean horizontal branches, eliminating messy stepped S-curves.
-
-# &#x20; - Supports trunk side-attachments (HQ staff / Command post) and dedicated rightmost brigade-direct support spines (一溜顺下的直属勤务列).
-
-# &#x20; - Echelon breathing gaps: connector lines never collide with or obscure rank/echelon markers.
-
-# \- \*\*Responsive Dual-Mode Interface (全端响应式界面)\*\*:
-
-# &#x20; - \*\*Desktop (桌面端 / 宽屏)\*\*: Standard 3-column studio layout (Left: Topology \& Spacing Sliders | Center: Infinite Canvas | Right: Node Inspector).
-
-# &#x20; - \*\*Mobile (手机端 / 竖屏)\*\*: Automatic vertical split layout (Upper: Touch-friendly Canvas | Lower: Context-switching bottom drawer for editing).
-
-# &#x20; - \*\*iPadOS / Tablet PWA\*\*: Fullscreen web app ready via "Add to Home Screen".
-
-# \- \*\*Zero Dependencies \& Offline First (零依赖与本地持久化)\*\*:
-
-# &#x20; - Single-file standalone HTML/JS architecture.
-
-# &#x20; - Zero build step, zero npm packages, zero external CDNs required.
-
-# &#x20; - Works 100% offline in privacy-sensitive environments.
-
-# \- \*\*Export \& Theming (多格式导出与夜战模式)\*\*:
-
-# &#x20; - Export lossless vector `.svg`, high-resolution 2x `.png`, and portable `.json` project files.
-
-# &#x20; - Tactical Dark / Light mode with automatic line contrast inversion and anti-glare fill protection.
-
-# 
-
-# \---
-
-# 
-
-# \## 🚀 Quick Start (快速开始)
-
-# 
-
-# \### 1. Run Locally (本地运行)
-
-# Simply download `index.html` and double-click to open it in any modern browser (Chrome, Edge, Safari, Firefox).
-
-# 
-
-# Or launch a lightweight local server:
-
-# ```bash
-
-# \# Python 3
-
-# python -m http.server 8000
-
-# ```
-
-# Then visit `http://localhost:8000` in your browser.
-
-# 
-
-# \### 2. Free Cloud Deployment (免费云端部署)
-
-# Deploy in seconds via \*\*GitHub Pages\*\* or \*\*Vercel\*\*:
-
-# \- \*\*GitHub Pages\*\*: Go to `Settings` -> `Pages` -> choose `main` branch -> Save.
-
-# \- \*\*Vercel / Netlify\*\*: Drag and drop `index.html` into the dashboard to get an instant HTTPS URL.
-
-# 
-
-# \### 3. Install on iPad / iPhone (在 iPad / iOS 上安装)
-
-# 1\. Open your deployed URL in Safari.
-
-# 2\. Tap the \*\*Share\*\* button (分享).
-
-# 3\. Select \*\*"Add to Home Screen"\*\* (添加到主屏幕).
-
-# 4\. Launch from your home screen as a standalone fullscreen iPad app.
-
-# 
-
-# \---
-
-# 
-
-# \## 🧭 Layout Topologies Supported (支持的编制拓扑)
-
-# 
-
-# | Topology Type (拓扑类型) | Description (说明) |
-
-# | :--- | :--- |
-
-# | \*\*Combined Arms Brigade (合成机甲旅)\*\* | Top Brigade HQ $\\to$ Trunk side HQ $\\to$ Crossbar branching into Armor, Mech Inf, Artillery, and Direct Support columns. |
-
-# | \*\*Air Assault BTG (空突营级战斗群)\*\* | Central trunk with left/right direct attachments (HQ / CSS) and lower company crossbar. |
-
-# | \*\*Corps Multi-Division (集团军防区)\*\* | Top Army Corps command $\\to$ Multiple division columns cascading down via clean left-bus lines. |
-
-# 
-
-# \---
-
-# 
-
-# 
-
-# \## 🛠️ Tech Stack (技术栈)
-
-# 
-
-# \- \*\*Markup \& Layout\*\*: HTML5, Semantic CSS Grid \& Flexbox
-
-# \- \*\*Graphics Engine\*\*: W3C Scalable Vector Graphics (SVG 1.1)
-
-# \- \*\*Scripting\*\*: Vanilla ES6+ JavaScript (DOM APIs, Canvas API, Blob Export)
-
-# \- \*\*Standards\*\*: NATO Standardization Agreement (STANAG) APP-6 / US MIL-STD-2525
-
-# 
-
-# \---
-
-# 
-
-# \## 📄 License (开源协议)
-
-# 
-
-# This project is licensed under the \*\*MIT License\*\* - see the \[LICENSE](LICENSE) file for details. Free for academic, educational, OSINT research, and personal use.
-
+# NATO APP-6 ORBAT Generator
+
+基于纯原生 SVG 与 JavaScript 的北约 APP-6D / MIL-STD-2525D 战术兵牌与军队编制图（ORBAT）生成器。零外部依赖、无需构建工具，双击 `index.html` 即可在浏览器中使用，同时核心模块也支持在 Node.js 中直接引入。
+
+## 项目结构
+
+项目已从原来的单文件拆分为三个职责清晰的独立部分：
+
+1. **北约兵牌生成器**：[`src/nato-symbol.js`](src/nato-symbol.js)
+   - UMD 模块，无 DOM 依赖，导出 `NatoSymbol`（浏览器全局 `window.NatoSymbol` 或 Node.js `require("./src/nato-symbol.js")`）。
+   - 提供标准 3:2 友军矩形框架，以及敌军（菱形）、中立（正方形）、未知（四叶形）阵营外框与现役/预计线型。
+   - 覆盖 12 个一级分类、83 个兵种图标、14 级纯矢量梯队标记（无/`Ø`/`·`/`··`/`···`/`I`/`II`/`III`/`X`/`XX`/`XXX`/`XXXX`/`XXXXX`/`XXXXXX`）、11 种机动方式、16 种附加标识、叠牌、任务支队框和司令部旗杆。
+   - 对非矩形外框自动使用 `<clipPath>` 裁剪全框线条，并对内部图标等比缩放居中。
+
+2. **编制牌拓扑图生成器**：[`src/orbat-topology.js`](src/orbat-topology.js)
+   - UMD 模块，仅依赖 `NatoSymbol`，无 DOM 依赖，导出 `OrbatTopology`。
+   - 内置「合成机甲旅」「空突营级战斗群」「空白编制」模板与数据规范化函数 `normalizeOrbatData()`。
+   - 布局引擎按每个单位的真实包围盒（梯队、任务支队框、旗杆、牵引轮轴、叠牌及中英文标题宽度）动态计算列宽与行高，支持主官领队型、直属平级型与左右总部侧挂，避免卡片重叠和负坐标裁切。
+
+3. **可视化编辑页面**：[`index.html`](index.html)、[`css/app.css`](css/app.css)、[`src/app.js`](src/app.js)
+   - 桌面端三栏布局（编制大纲 / 缩放画布 / 节点属性），窄屏（`<= 900px`）自动切换为上下分屏。
+   - 支持浅色 / 深色模式、JSON 弹窗导入导出、全图 SVG / 2x PNG / 透明 PNG 导出、单兵牌 SVG 导出。
+   - 使用语义化 DOM、`data-testid`、`aria-label`、事件委托与键盘支持，并通过 `window.OrbatApp` 提供编程接口，方便人工操作与 computer-use AI agent 调用。
+
+## 快速开始
+
+### 浏览器直接使用
+
+直接双击打开 `index.html`，或在项目目录下启动本地静态服务：
+
+```bash
+python -m http.server 8000
+```
+
+然后访问 `http://localhost:8000`。也可直接部署到 GitHub Pages。
+
+### Node.js 中调用核心模块
+
+```js
+const NatoSymbol = require("./src/nato-symbol.js");
+const OrbatTopology = require("./src/orbat-topology.js");
+
+// 1. 生成单个兵牌 SVG
+const symbolSvg = NatoSymbol.renderStandaloneSVG(
+  {
+    branch: "artillery",
+    mobility: "towed",
+    echelon: "II",
+    affiliation: "friendly",
+    status: "present",
+    color: "#5B8FF9",
+    title: "第1榴弹炮营",
+    desc: "155mm 牵引榴弹炮"
+  },
+  { includeText: true, theme: "light" }
+);
+
+// 2. 生成完整编制拓扑图 SVG
+const data = OrbatTopology.createDefaultOrbat();
+const chart = OrbatTopology.renderOrbatSVG(data, {
+  colGap: 54,
+  rowGap: 32,
+  theme: "light",
+  forExport: true
+});
+console.log(chart.width, chart.height, chart.svg.length);
+```
+
+### 页面脚本接口（`window.OrbatApp`）
+
+页面加载后可通过 `window.OrbatApp` 进行批量操作或自动化测试：
+
+- 状态与数据：`getState()`、`setData(data)`、`loadPreset(key)`、`clear()`、`exportJSONString()`
+- 节点与列操作：`selectNode(type, colIdx, unitIdx)`、`updateSelectedUnit(prop, value)`、`addColumn(title, type)`、`removeColumn(colIdx)`、`addUnit(colIdx, unitData)`、`removeUnit(colIdx, unitIdx)`、`moveUnit(colIdx, unitIdx, dir)`、`setColumnType(colIdx, type)`、`setColumnTitle(colIdx, title)`、`addHqAttachment(hqData)`、`removeHqAttachment()`
+- 视图与导出：`setLayoutOptions({ colGap, rowGap })`、`setTheme("light" | "dark")`、`fitToScreen()`、`exportOrbatSVGString(includeBg)`、`exportSelectedUnitSVGString(includeText)`、`openJsonModal()`、`closeJsonModal()`
+
+## 验证测试
+
+项目包含基于 Node.js 的自动化检查脚本，覆盖全部兵种、阵营、状态、梯队、机动、附加标识、XML 转义和拓扑边界/碰撞检测：
+
+```bash
+node tests/verify.mjs
+```
+
+## 更新记录
+
+### 2026-12-27：架构拆分、北约标准修正与可用性优化
+
+- **三段式拆分**：将原有单文件 `index.html` 拆分为 `src/nato-symbol.js`（兵牌生成器）、`src/orbat-topology.js`（拓扑图生成器）和 `index.html` + `css/app.css` + `src/app.js`（编辑页面）。
+- **兵牌标准修正**：
+  - 外框改为标准 3:2 比例（72×48），新增敌军菱形、中立正方形、未知四叶形外框与预计/计划虚线状态，以及 `<clipPath>` 裁剪。
+  - 梯队标记改为纯矢量绘制，补齐 `Ø`、`··`、`XXX`、`XXXXX`，任务支队框按梯队实际宽度动态包裹。
+  - 修复 `hq-armor` 胶囊与顶横线重叠、`artillery-ta-uav` 雷达/炮点/无人机重叠、`ordnance` 射线起点悬空未贴圆、`cbrn` 交叉曲颈烧瓶颈部不明显、`combined-mech` 交叉线端点未贴内壁、`sustainment` 改为标准 `CSS` 标识、`fixed-wing` 改为标准空心双半圆轮廓、`sof-boats` 改为艇体轮廓。
+  - 修复 `mobility: "towed"`（牵引式）移至外框下方 Field R、`airmobile`（空中突击）改为标准底部海鸥翼、新增 `mountain`（山地）机动方式；`amphibious`（两栖）在非空兵种下移至底部扇区避免贯穿中心图标。
+  - 修复 `badge: "lo"` 误清空原兵种图标的问题，并补齐此前下拉菜单中未实现的 7 个附加标识（`fa`、`cargo`、`patrol`、`attack`、`utility`、`recon`、`aslt`）以及 `medium`（`M`）。
+  - 司令部旗杆改为独立 `hqStaff` 开关（`hq-staff` 兵种默认开启），支持与任意兵种组合。
+- **拓扑引擎与 Bug 修复**：
+  - 动态计算列宽和行高，解决长标题跨列溢出以及叠牌/旗杆/牵引轮轴/任务支队框引起的纵向重叠。
+  - 修复空列导致渲染崩溃的问题；修复左侧挂总部与单列/零列情况下的负坐标裁切问题。
+  - 对所有 SVG 文本与属性进行 XML 转义；导出改为直接调用 `renderOrbatSVG(..., { forExport: true })`，并增加 PNG 渲染失败回调与对象 URL 释放。
+  - 修复右侧属性栏输入中文/颜色时被重绘打断焦点和光标的问题，以及非标准颜色值导致颜色选择器报错的问题。
+- **界面与文档清理**：
+  - 移除冗余副标题、过量 emoji 与阻塞式 `window.confirm`，改为二次点击确认清空。
+  - 新增模板切换、JSON 导入导出弹窗、单兵牌 SVG 导出、`data-testid` / `aria-label` 与 `window.OrbatApp` 接口。
+  - 修复原 `README.md` 中的 Markdown 转义格式问题并重写说明文档。
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。
