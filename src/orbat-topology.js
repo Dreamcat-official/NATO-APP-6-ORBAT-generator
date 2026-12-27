@@ -22,11 +22,11 @@
   // 默认预设模板
   const PRESETS = {
     combinedBrigade: {
-      label: "合成机甲旅",
+      label: "合成装甲旅",
       data: {
         root: {
           id: "root",
-          title: "通用第一合成机甲旅",
+          title: "通用第一合成装甲旅",
           desc: "旅指挥部",
           color: "#5B8FF9",
           branch: "armor",
