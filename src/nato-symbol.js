@@ -214,7 +214,7 @@
     sustainment: {
       name: "后勤勤务",
       items: [
-        { id: "sustainment", name: "勤务总标 (CSS)" },
+        { id: "sustainment", name: "勤务总标 (Sustainment)" },
         { id: "supply", name: "补给 (Supply)" },
         { id: "transportation", name: "运输 (Transportation)" },
         { id: "supply-transport", name: "运输与补给" },
@@ -605,7 +605,7 @@
   // 纯文字居中兵种（存在顶部/底部修饰时自动微调垂直位置）
   const CENTER_TEXT_BRANCHES = new Set([
     "hq-text", "jtf", "mtf", "ltf", "atf", "tacp",
-    "cs", "mi", "ew", "cybr", "mp", "sec", "sustainment", "sof-hq"
+    "cs", "mi", "ew", "cybr", "mp", "sec", "sof-hq"
   ]);
 
   // 内置自带底部元素的兵种（影响 tracked 与文字避让）
@@ -659,14 +659,15 @@
     return `${halo}<polygon points="${cx - hw},${cy - hh} ${cx + hw},${cy + hh} ${cx + hw},${cy - hh} ${cx - hw},${cy + hh}" fill="${stroke}" />`;
   }
 
-  // 辅助绘制：四叶航空梅花标（陆航 / 空军）
-  function drawAviationClover(cx, cy, r, offset, stroke) {
+  // 辅助绘制：四叶航空螺旋桨标（陆航 / 空军 / 航空器维修）
+  function drawAviationClover(cx, cy, armLen, tipR, stroke) {
+    const a = Number(armLen);
+    const r = Number(tipR);
     return (
-      `<circle cx="${cx}" cy="${cy - offset}" r="${r}" fill="${stroke}" />` +
-      `<circle cx="${cx}" cy="${cy + offset}" r="${r}" fill="${stroke}" />` +
-      `<circle cx="${cx - offset}" cy="${cy}" r="${r}" fill="${stroke}" />` +
-      `<circle cx="${cx + offset}" cy="${cy}" r="${r}" fill="${stroke}" />` +
-      `<circle cx="${cx}" cy="${cy}" r="${(r * 0.68).toFixed(1)}" fill="${stroke}" />`
+      `<path d="M ${cx},${cy} L ${cx - r},${cy - a} A ${r},${r} 0 0,1 ${cx + r},${cy - a} Z" fill="${stroke}" />` +
+      `<path d="M ${cx},${cy} L ${cx - r},${cy + a} A ${r},${r} 0 0,0 ${cx + r},${cy + a} Z" fill="${stroke}" />` +
+      `<path d="M ${cx},${cy} L ${cx - a},${cy - r} A ${r},${r} 0 0,0 ${cx - a},${cy + r} Z" fill="${stroke}" />` +
+      `<path d="M ${cx},${cy} L ${cx + a},${cy - r} A ${r},${r} 0 0,1 ${cx + a},${cy + r} Z" fill="${stroke}" />`
     );
   }
 
@@ -942,7 +943,7 @@
       inner += drawLabel("EOD", cx, oy + 10, 9.5, stroke);
       inner += drawEngineerBridge(cx, oy + 21, oy + 36, 16, stroke, STROKE_WIDTH);
     } else if (branch === "air-force") {
-      inner += drawAviationClover(cx, cy, 3.2, 5.5, stroke);
+      inner += drawAviationClover(cx, cy, 7.5, 3.0, stroke);
     } else if (branch === "fixed-wing" || branch === "fighter" || branch === "cargo" || branch === "patrol") {
       if (branch === "fighter") inner += drawLabel("F/A", cx, oy + 10, 9.5, stroke);
       if (branch === "cargo") inner += drawLabel("C", cx, oy + 10, 10, stroke);
@@ -968,12 +969,12 @@
     } else if (branch === "cs") {
       inner += drawLabel("CS", cx, textCY, 14, stroke);
     } else if (branch === "cbrn") {
-      // 标准 APP-6D 交叉曲颈烧瓶：烧瓶球体在下，弯曲长颈在上
+      // 标准 APP-6 交叉曲颈烧瓶：斜置实心椭球位于上方两侧，曲颈向内下方交叉延伸
       inner +=
-        `<path d="M ${cx - 10},${cy + 9} Q ${cx - 6},${cy - 2} ${cx + 12},${cy - 10}" fill="none" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />` +
-        `<path d="M ${cx + 10},${cy + 9} Q ${cx + 6},${cy - 2} ${cx - 12},${cy - 10}" fill="none" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />` +
-        `<circle cx="${cx - 10}" cy="${cy + 9}" r="4.2" fill="${stroke}" />` +
-        `<circle cx="${cx + 10}" cy="${cy + 9}" r="4.2" fill="${stroke}" />`;
+        `<path d="M ${cx - 10.5},${cy - 5.5} Q ${cx - 1.5},${cy - 2.5} ${cx + 8},${cy + 12}" fill="none" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />` +
+        `<path d="M ${cx + 10.5},${cy - 5.5} Q ${cx + 1.5},${cy - 2.5} ${cx - 8},${cy + 12}" fill="none" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />` +
+        `<ellipse cx="${cx - 11}" cy="${cy - 6.5}" rx="5.6" ry="3.3" transform="rotate(-28 ${cx - 11} ${cy - 6.5})" fill="${stroke}" />` +
+        `<ellipse cx="${cx + 11}" cy="${cy - 6.5}" rx="5.6" ry="3.3" transform="rotate(28 ${cx + 11} ${cy - 6.5})" fill="${stroke}" />`;
     } else if (branch === "mi") {
       inner += drawLabel("MI", cx, textCY, 14, stroke);
     } else if (branch === "cis") {
@@ -982,10 +983,11 @@
       inner += drawLabel("EW", cx, textCY, 14, stroke);
     } else if (branch === "air-comm") {
       fullLines += `<path d="M ${ox},${oy} L ${cx},${cy + 5} V ${cy - 5} L ${ox + W},${oy + H}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" stroke-linejoin="miter" />`;
-      inner += drawRotaryWingIcon(cx, oy + 11, 8, 3.8, stroke, fill);
+      inner += drawRotaryWingIcon(cx, oy + 8, 8.5, 3.8, stroke, fill);
+      inner += `<line x1="${cx}" y1="${oy + 3.5}" x2="${cx}" y2="${oy + 12.5}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" />`;
     } else if (branch === "comm-repair") {
       fullLines += `<path d="M ${ox},${oy} L ${cx},${cy + 5} V ${cy - 5} L ${ox + W},${oy + H}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" stroke-linejoin="miter" />`;
-      inner += drawWrench(cx, oy + 11, 8.5, 2.8, stroke, 1.8);
+      inner += drawWrench(cx, oy + 8, 9.5, 3, stroke, 1.8);
     } else if (branch === "cybr") {
       inner += drawLabel("CYBR", cx, textCY, 11.5, stroke);
     } else if (branch === "mp") {
@@ -993,59 +995,63 @@
     } else if (branch === "sec") {
       inner += drawLabel("SEC", cx, textCY, 13, stroke);
     } else if (branch === "rgr") {
-      inner += drawLabel("RGR", cx, cy - 5, 11.5, stroke);
-      inner += `<path d="M ${cx - 10},${cy + 7} C ${cx - 15},${cy + 7} ${cx - 15},${cy + 13} ${cx - 9},${cy + 13} L ${cx + 9},${cy + 13} C ${cx + 15},${cy + 13} ${cx + 15},${cy + 7} ${cx + 10},${cy + 7}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" />`;
+      inner += drawLabel("RGR", cx, cy - 5, 13.5, stroke);
+      inner += `<path d="M ${cx - 8},${oy + H - 13} C ${cx - 12},${oy + H - 13} ${cx - 12},${oy + H - 8} ${cx - 7},${oy + H - 8} L ${cx + 7},${oy + H - 8} C ${cx + 12},${oy + H - 8} ${cx + 12},${oy + H - 13} ${cx + 8},${oy + H - 13}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" />`;
     } else if (branch === "sustainment") {
-      // 标准 APP-6D 勤务总标（CSS）
-      inner += drawLabel("CSS", cx, textCY, 13.5, stroke);
+      // 标准右侧开口折角 (<) 勤务总标
+      fullLines += `<path d="M ${ox + W},${oy} L ${cx},${cy} L ${ox + W},${oy + H}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" stroke-linejoin="miter" />`;
     } else if (branch === "supply") {
-      fullLines += `<line x1="${ox}" y1="${oy + H - 11}" x2="${ox + W}" y2="${oy + H - 11}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />`;
+      fullLines += `<line x1="${ox}" y1="${oy + H - 10}" x2="${ox + W}" y2="${oy + H - 10}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />`;
     } else if (branch === "transportation") {
       const r = 11;
       const d = Math.round(r * Math.SQRT1_2 * 10) / 10;
       inner +=
         `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />` +
-        `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${stroke}" stroke-width="1.5" />` +
-        `<line x1="${cx}" y1="${cy - r}" x2="${cx}" y2="${cy + r}" stroke="${stroke}" stroke-width="1.5" />` +
-        `<line x1="${cx - d}" y1="${cy - d}" x2="${cx + d}" y2="${cy + d}" stroke="${stroke}" stroke-width="1.5" />` +
-        `<line x1="${cx - d}" y1="${cy + d}" x2="${cx + d}" y2="${cy - d}" stroke="${stroke}" stroke-width="1.5" />`;
+        `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${stroke}" stroke-width="1.7" />` +
+        `<line x1="${cx}" y1="${cy - r}" x2="${cx}" y2="${cy + r}" stroke="${stroke}" stroke-width="1.7" />` +
+        `<line x1="${cx - d}" y1="${cy - d}" x2="${cx + d}" y2="${cy + d}" stroke="${stroke}" stroke-width="1.7" />` +
+        `<line x1="${cx - d}" y1="${cy + d}" x2="${cx + d}" y2="${cy - d}" stroke="${stroke}" stroke-width="1.7" />`;
     } else if (branch === "supply-transport") {
       const r = 9.5;
-      const wy = cy - 3;
+      const wy = oy + 19;
       const d = Math.round(r * Math.SQRT1_2 * 10) / 10;
-      fullLines += `<line x1="${ox}" y1="${oy + H - 11}" x2="${ox + W}" y2="${oy + H - 11}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />`;
+      fullLines += `<line x1="${ox}" y1="${oy + H - 10}" x2="${ox + W}" y2="${oy + H - 10}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />`;
       inner +=
         `<circle cx="${cx}" cy="${wy}" r="${r}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />` +
-        `<line x1="${cx - r}" y1="${wy}" x2="${cx + r}" y2="${wy}" stroke="${stroke}" stroke-width="1.5" />` +
-        `<line x1="${cx}" y1="${wy - r}" x2="${cx}" y2="${wy + r}" stroke="${stroke}" stroke-width="1.5" />` +
-        `<line x1="${cx - d}" y1="${wy - d}" x2="${cx + d}" y2="${wy + d}" stroke="${stroke}" stroke-width="1.5" />` +
-        `<line x1="${cx - d}" y1="${wy + d}" x2="${cx + d}" y2="${wy - d}" stroke="${stroke}" stroke-width="1.5" />`;
+        `<line x1="${cx - r}" y1="${wy}" x2="${cx + r}" y2="${wy}" stroke="${stroke}" stroke-width="1.6" />` +
+        `<line x1="${cx}" y1="${wy - r}" x2="${cx}" y2="${wy + r}" stroke="${stroke}" stroke-width="1.6" />` +
+        `<line x1="${cx - d}" y1="${wy - d}" x2="${cx + d}" y2="${wy + d}" stroke="${stroke}" stroke-width="1.6" />` +
+        `<line x1="${cx - d}" y1="${wy + d}" x2="${cx + d}" y2="${wy - d}" stroke="${stroke}" stroke-width="1.6" />`;
     } else if (branch === "ammunition") {
+      // 细长立式炮弹轮廓
       inner +=
-        `<path d="M ${cx - 7},${oy + H - 9} V ${cy} Q ${cx - 7},${cy - 13} ${cx},${cy - 15} Q ${cx + 7},${cy - 13} ${cx + 7},${cy} V ${oy + H - 9} Z" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />` +
-        `<line x1="${cx - 11}" y1="${oy + H - 9}" x2="${cx + 11}" y2="${oy + H - 9}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />`;
+        `<path d="M ${cx - 5},${oy + H - 10} V ${oy + 21} Q ${cx - 5},${oy + 12} ${cx},${oy + 10} Q ${cx + 5},${oy + 12} ${cx + 5},${oy + 21} V ${oy + H - 10} Z" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH - 0.2}" stroke-linejoin="round" />` +
+        `<line x1="${cx - 9}" y1="${oy + H - 10}" x2="${cx + 9}" y2="${oy + H - 10}" stroke="${stroke}" stroke-width="${STROKE_WIDTH - 0.2}" stroke-linecap="square" />`;
     } else if (branch === "pol") {
-      // 标准 APP-6D 漏斗形油料标
-      inner += `<path d="M ${cx - 10},${oy + 12} H ${cx + 10} L ${cx},${oy + 27} V ${oy + H - 9} M ${cx - 1.5},${oy + 26} V ${oy + H - 9} H ${cx + 1.5} V ${oy + 26}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH - 0.2}" stroke-linejoin="miter" stroke-linecap="square" />`;
+      // 标准倒三角漏斗 + 单竖直管柄
+      inner +=
+        `<path d="M ${cx - 8},${oy + 11} H ${cx + 8} L ${cx},${oy + 23} Z" fill="none" stroke="${stroke}" stroke-width="2.1" stroke-linejoin="miter" />` +
+        `<line x1="${cx}" y1="${oy + 23}" x2="${cx}" y2="${oy + H - 10}" stroke="${stroke}" stroke-width="2.1" stroke-linecap="square" />`;
     } else if (branch === "ordnance") {
-      // 修正对角线起点严格位于圆周上（r * sqrt(2)/2），不再悬空
-      const r = 7.5;
-      const len = 4.5;
+      // 空心圆 (r=9) + 精确贴合圆周的四条短斜线
+      const r = 9;
+      const len = 4;
       const p1 = Math.round(r * Math.SQRT1_2 * 10) / 10;
       const p2 = Math.round((r + len) * Math.SQRT1_2 * 10) / 10;
       inner +=
-        `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />` +
-        `<line x1="${cx - p1}" y1="${cy - p1}" x2="${cx - p2}" y2="${cy - p2}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" stroke-linecap="round" />` +
-        `<line x1="${cx + p1}" y1="${cy - p1}" x2="${cx + p2}" y2="${cy - p2}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" stroke-linecap="round" />` +
-        `<line x1="${cx - p1}" y1="${cy + p1}" x2="${cx - p2}" y2="${cy + p2}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" stroke-linecap="round" />` +
-        `<line x1="${cx + p1}" y1="${cy + p1}" x2="${cx + p2}" y2="${cy + p2}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" stroke-linecap="round" />`;
+        `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH - 0.2}" />` +
+        `<line x1="${cx - p1}" y1="${cy - p1}" x2="${cx - p2}" y2="${cy - p2}" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />` +
+        `<line x1="${cx + p1}" y1="${cy - p1}" x2="${cx + p2}" y2="${cy - p2}" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />` +
+        `<line x1="${cx - p1}" y1="${cy + p1}" x2="${cx - p2}" y2="${cy + p2}" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />` +
+        `<line x1="${cx + p1}" y1="${cy + p1}" x2="${cx + p2}" y2="${cy + p2}" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" />`;
     } else if (branch === "food") {
-      inner += `<path d="M ${cx},${cy} L ${cx + 9.5},${cy - 5.5} A 11,11 0 1,0 ${cx + 9.5},${cy + 5.5} Z" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />`;
+      // 右侧约 90° 开口扇形（±45°）
+      inner += `<path d="M ${cx},${cy} L ${cx + 7.8},${cy - 7.8} A 11,11 0 1,0 ${cx + 7.8},${cy + 7.8} Z" fill="none" stroke="${stroke}" stroke-width="${STROKE_WIDTH - 0.2}" stroke-linejoin="miter" />`;
     } else if (branch === "maintenance") {
-      inner += drawWrench(cx, cy, 16, 5.5, stroke, STROKE_WIDTH);
+      inner += drawWrench(cx, cy, 19, 6, stroke, 2.2);
     } else if (branch === "aircraft-maint") {
-      inner += drawWrench(cx, cy - 8, 13, 4, stroke, 2);
-      inner += drawAviationClover(cx, cy + 8, 2.7, 4.6, stroke);
+      inner += drawWrench(cx, oy + 8, 9.5, 3, stroke, 1.8);
+      inner += drawAviationClover(cx, cy + 5.5, 6.2, 2.5, stroke);
     } else if (branch === "medical") {
       fullLines +=
         `<line x1="${ox}" y1="${cy}" x2="${ox + W}" y2="${cy}" stroke="${stroke}" stroke-width="${STROKE_WIDTH}" />` +
@@ -1062,7 +1068,7 @@
       inner += drawLabel("SOF", cx, oy + 10, 10, stroke);
     } else if (branch === "sof-aviation") {
       inner += drawLabel("SOF", cx, oy + 9, 9.5, stroke);
-      inner += drawAviationClover(cx, cy + 7, 3, 5, stroke);
+      inner += drawAviationClover(cx, cy + 6.5, 6.4, 2.6, stroke);
     } else if (branch === "sof-boats") {
       // 标准小艇船体轮廓
       inner += drawLabel("SOF", cx, oy + 10, 10, stroke);

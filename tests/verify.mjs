@@ -106,10 +106,32 @@ assert.ok(escapedSvg.includes("&lt;script&gt;"), "expected escaped &lt;script&gt
 assert.ok(escapedSvg.includes("&amp;"), "expected escaped &amp;");
 passed += 1;
 
-// 4. 验证 ordnance 几何修正（对角线起点精确落在 r=7.5 的圆周上）
+// 4. 验证 ordnance 几何修正（对角线起点精确落在 r=9 的圆周上）
 const ordSvg = NatoSymbol.renderStandaloneSVG({ branch: "ordnance" });
 assertValidSvg(ordSvg, "ordnance");
-assert.ok(ordSvg.includes("5.3"), "ordnance diagonal rays should start at 7.5 * sqrt(1/2) ~= 5.3 from center");
+assert.ok(ordSvg.includes("r=\"9\""), "ordnance circle radius should be 9");
+assert.ok(ordSvg.includes("39.6") && ordSvg.includes("52.4"), "ordnance diagonal rays should start at 9 * sqrt(1/2) ~= 6.4 from center (46,50)");
+passed += 1;
+
+// 4b. 验证 CBRN / Sustainment / POL / Aircraft Maintenance 关键几何特征
+const cbrnSvg = NatoSymbol.renderStandaloneSVG({ branch: "cbrn" });
+assertValidSvg(cbrnSvg, "cbrn");
+assert.ok(cbrnSvg.includes("<ellipse ") && cbrnSvg.includes("rotate(-28 ") && cbrnSvg.includes("rotate(28 "), "cbrn should render upper tilted oval retort bulbs");
+assert.equal((cbrnSvg.match(/<ellipse /g) || []).length, 2, "cbrn should have 2 retort bulbs");
+
+const sustSvg = NatoSymbol.renderStandaloneSVG({ branch: "sustainment" });
+assertValidSvg(sustSvg, "sustainment");
+assert.ok(sustSvg.includes("M 82,26 L 46,50 L 82,74"), "sustainment should render standard right-edge chevron (<)");
+assert.ok(!sustSvg.includes(">CSS<"), "sustainment should not render legacy CSS text");
+
+const polSvg = NatoSymbol.renderStandaloneSVG({ branch: "pol" });
+assertValidSvg(polSvg, "pol");
+assert.ok(polSvg.includes("Z") && polSvg.includes("<line x1=\"46\" y1=\"49\" x2=\"46\" y2=\"64\""), "pol should render closed inverted triangle with single vertical stem");
+
+for (const branch of ["air-comm", "comm-repair", "rgr", "supply-transport", "ammunition", "food", "maintenance", "aircraft-maint"]) {
+  const s = NatoSymbol.renderStandaloneSVG({ branch });
+  assertValidSvg(s, `std:${branch}`);
+}
 passed += 1;
 
 // 5. 验证所有拓扑预设及边界条件（空列、空编制、左挂 HQ、0/1 列、超长标题+stacks=5+towed+hqStaff+taskForce）
